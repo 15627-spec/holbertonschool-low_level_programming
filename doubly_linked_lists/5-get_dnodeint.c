@@ -1,38 +1,27 @@
-#include <stdlib.h>
 #include "lists.h"
 
 /**
- * add_dnodeint_end - adds a new node at the end of a dlistint_t list
- * @head: double pointer to the head of the list
- * @n: value to store in the new node
+ * get_dnodeint_at_index - description courte
+ * @head: description
+ * @index: description
  *
- * Return: address of the new element, or NULL on failure
+ * Return: description
  */
-dlistint_t *add_dnodeint_end(dlistint_t **head, const int n)
+dlistint_t *get_dnodeint_at_index(dlistint_t *head, unsigned int index)
 {
-	dlistint_t *new;
-	dlistint_t *tmp;
+	unsigned int count = 0;
 
-	new = malloc(sizeof(dlistint_t));
-	if (new == NULL)
-		return (NULL);
-
-	new->n = n;
-	new->next = NULL;
-
-	if (*head == NULL)
+	while (head != NULL)
+{
+	if (count == index)
 	{
-		new->prev = NULL;
-		*head = new;
-		return (new);
+		return (head);
 	}
 
-	tmp = *head;
-	while (tmp->next != NULL)
-		tmp = tmp->next;
+	head = head->next;
+	count++;
+}
 
-	tmp->next = new;
-	new->prev = tmp;
-
-	return (new);
+	/* à toi : le return quand rien n'est trouvé */
+	return(NULL);
 }
